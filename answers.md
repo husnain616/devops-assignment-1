@@ -15,3 +15,40 @@ Continuous Integration (CI) is the practice of developers merging code changes i
 Infrastructure as Code (IaC) is the practice of defining and provisioning servers, networks, and cloud resources using declarative code or configuration files instead of manual clicks or ad-hoc scripts. Two key benefits are:
 1. Consistency and repeatability across development, staging, and production environments (eliminating configuration drift).
 2. Version control, auditability, and automation, allowing infrastructure changes to be reviewed, tracked, and rolled back like application code.
+
+---
+
+## Part 2: Linux Administration
+
+### Task 1: Permissions (`chmod 640` & `750`)
+- `chmod 640 app.conf` gives read/write (`rw-`) to owner, read-only (`r--`) to group, and no access (`---`) to others.
+- `chmod 750 config` gives full access (`rwx`) to owner, read/execute (`r-x`) to group, and blocks others from entering the directory.
+```text
+drwxr-x--- 2 husnain husnain 60 Dec  8 13:59 /tmp/devops_lab/config
+-rw-r----- 1 husnain husnain  0 Dec  8 13:59 /tmp/devops_lab/config/app.conf
+```
+
+### Task 2: Log Filtering (`grep` & `wc -l`)
+```text
+2026-12-08 10:03:40 ERROR Database connection timeout
+2026-12-08 10:07:29 ERROR Failed to authenticate API key
+2026-12-08 10:09:50 ERROR Disk write failure on /dev/sda1
+Total ERROR count: 3
+```
+![Part 2 Task 2](screenshots/p2t2.png)
+
+### Task 3: Background Process Management (`sleep`, `ps`, `kill`)
+- `kill <PID>` sends `SIGTERM` (15), allowing a process to clean up and exit gracefully.
+- `kill -9 <PID>` sends `SIGKILL` (9), forcing the kernel to terminate the process immediately without cleanup.
+```text
+    PID COMMAND         S
+  12356 sleep           S
+Process 12356 terminated.
+```
+
+### Task 4: Privilege Escalation (`sudo`)
+```text
+root
+Linux husnain-VirtualBox 7.0.0-30-generic #30-Ubuntu SMP PREEMPT_DYNAMIC Fri Jul 31 18:22:54 UTC 2026 x86_64 GNU/Linux
+```
+![Part 2 Task 4](screenshots/p2t4.png)
