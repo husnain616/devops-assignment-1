@@ -1,54 +1,109 @@
-# DevOps Assignment 1 — Answers
+# DevOps Assignment 1
 
-## Part 1: DevOps Concepts
-
-### 1. What is DevOps and what is its main goal?
-DevOps is a set of cultural practices, collaboration workflows, and automation tools that unite software development (Dev) and IT operations (Ops). Its main goal is to shorten the software development lifecycle, improve deployment frequency and reliability, and deliver value to users continuously with fewer errors.
-
-### 2. How does DevOps differ from traditional development/operations silos?
-In traditional silos, developers write code and throw it over the wall to operations teams with separate goals, incentives, and communication gaps. This causes delays, "it works on my machine" problems, and blame-shifting when deployments fail. DevOps breaks these silos through shared ownership, cross-team collaboration, shared metrics, and automated build/test/deploy pipelines.
-
-### 3. Explain Continuous Integration (CI) vs. Continuous Delivery/Deployment (CD).
-Continuous Integration (CI) is the practice of developers merging code changes into a central repository frequently, where automated builds and tests run to catch integration bugs early. Continuous Delivery ensures that tested code is always in a releasable state and can be deployed safely (often with manual approval), while Continuous Deployment automatically pushes every passing change straight to production without manual intervention.
-
-### 4. What is Infrastructure as Code (IaC) and name two benefits?
-Infrastructure as Code (IaC) is the practice of defining and provisioning servers, networks, and cloud resources using declarative code or configuration files instead of manual clicks or ad-hoc scripts. Two key benefits are:
-1. Consistency and repeatability across development, staging, and production environments (eliminating configuration drift).
-2. Version control, auditability, and automation, allowing infrastructure changes to be reviewed, tracked, and rolled back like application code.
+- **Name:** Muhammad Husnain Waheed
+- **Roll Number:** 15092
+- **GitHub Repository:** https://github.com/husnain616/devops-assignment-1
+- **Pull Request:** https://github.com/husnain616/devops-assignment-1/pull/1
+- **Partner:** None (Solo)
 
 ---
+=== P2T1 ===
+/home/husnain/assignment/linux
+/home/husnain/assignment/linux/data
+/home/husnain/assignment/linux/data/reports
+/home/husnain/assignment/linux/data/archive
+=== P2T2 ===
+-rw-r----- 1 husnain husnain 0 Dec  9 21:38 report.txt
+-rwxr-xr-- 1 husnain husnain 0 Dec  9 21:38 run.sh
+=== P2T3 ===
+5
+2
+ERROR disk full
+ERROR disk full
+ERROR disk full
+=== P2T4 ===
+[1] 17123
+    PID    PPID CMD
+  17123    4052 sleep 600
+[2] 17125
+=== P2T5 ===
+husnain
+[1]-  Terminated                 sleep 600
+[2]+  Killed                     sleep 600
+husnain adm cdrom sudo dip plugdev users lpadmin lxd
+apt update ok
+=== P3T1_T4 ===
+<husnain>
+<husnainwaheed13610@gmail.com>
+On branch main
+Your branch is up to date with 'origin/main'.
 
-## Part 2: Linux Administration
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   scripts/backup_linux.sh
+	modified:   scripts/site_check.sh
+	modified:   scripts/sys_report.sh
 
-### Task 1: Permissions (`chmod 640` & `750`)
-- `chmod 640 app.conf` gives read/write (`rw-`) to owner, read-only (`r--`) to group, and no access (`---`) to others.
-- `chmod 750 config` gives full access (`rwx`) to owner, read/execute (`r-x`) to group, and blocks others from entering the directory.
-```text
-drwxr-x--- 2 husnain husnain 60 Dec  8 13:59 /tmp/devops_lab/config
--rw-r----- 1 husnain husnain  0 Dec  8 13:59 /tmp/devops_lab/config/app.conf
-```
-
-### Task 2: Log Filtering (`grep` & `wc -l`)
-```text
-2026-12-08 10:03:40 ERROR Database connection timeout
-2026-12-08 10:07:29 ERROR Failed to authenticate API key
-2026-12-08 10:09:50 ERROR Disk write failure on /dev/sda1
-Total ERROR count: 3
-```
-![Part 2 Task 2](screenshots/p2t2.png)
-
-### Task 3: Background Process Management (`sleep`, `ps`, `kill`)
-- `kill <PID>` sends `SIGTERM` (15), allowing a process to clean up and exit gracefully.
-- `kill -9 <PID>` sends `SIGKILL` (9), forcing the kernel to terminate the process immediately without cleanup.
-```text
-    PID COMMAND         S
-  12356 sleep           S
-Process 12356 terminated.
-```
-
-### Task 4: Privilege Escalation (`sudo`)
-```text
-root
-Linux husnain-VirtualBox 7.0.0-30-generic #30-Ubuntu SMP PREEMPT_DYNAMIC Fri Jul 31 18:22:54 UTC 2026 x86_64 GNU/Linux
-```
-![Part 2 Task 4](screenshots/p2t4.png)
+no changes added to commit (use "git add" and/or "git commit -a")
+origin	git@github.com:husnain616/devops-assignment-1.git (fetch)
+origin	git@github.com:husnain616/devops-assignment-1.git (push)
+21bce7a docs: add Part 6 notes and scripts (Closes #2)
+a5beda6 Merge branch 'main' of github.com:husnain616/devops-assignment-1
+2c976b8 Merge pull request #1 from husnain616/tips
+2f37315 feat: add Part 6 automation scripts
+c1652dc docs: add solo DevOps workflow tips on tips branch
+575a31e fix: resolve merge conflict in greeting.txt
+1f5ddad feat: update greeting in branch-a
+6c5b996 feat: update greeting in branch-b
+975eed6 feat: add notes on add-notes branch
+127c338 docs: complete Part 2 Linux tasks and add screenshots
+=== P4T1 ===
+* 21bce7a docs: add Part 6 notes and scripts (Closes #2)
+*   a5beda6 Merge branch 'main' of github.com:husnain616/devops-assignment-1
+|\  
+| *   2c976b8 Merge pull request #1 from husnain616/tips
+| |\  
+| | * c1652dc docs: add solo DevOps workflow tips on tips branch
+| |/  
+* / 2f37315 feat: add Part 6 automation scripts
+|/  
+*   575a31e fix: resolve merge conflict in greeting.txt
+|\  
+| * 6c5b996 feat: update greeting in branch-b
+* | 1f5ddad feat: update greeting in branch-a
+|/  
+* 975eed6 feat: add notes on add-notes branch
+* 127c338 docs: complete Part 2 Linux tasks and add screenshots
+* 4021541 docs: complete Part 1 DevOps concepts
+* b1c95cf chore: initialize assignment repo and base files
+=== P5T1_T2 ===
+active
+enabled
+-- No entries --
+staging
+staging
+=== P6T1 ===
+Hostname: husnain-VirtualBox
+Date: 2026-12-09
+User: husnain
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        25G   11G   13G  46% /
+=== P6T2 ===
+Backup created: /home/husnain/assignment/backups/linux-2026-12-09-2138.tar.gz
+linux/
+linux/data/
+linux/data/reports/
+linux/data/archive/
+linux/report.txt
+linux/run.sh
+Error: Source folder /home/husnain/assignment/linux does not exist.
+EXIT:1
+=== P6T3 ===
+OK
+EXIT_RUNNING:0
+FAIL 000
+EXIT_STOPPED:1
+=== P6T4 ===
+*/2 * * * * /home/husnain/devops-assignment-1/scripts/site_check.sh >> /home/husnain/assignment/cron.log 2>&1
+Waiting for cron runs
